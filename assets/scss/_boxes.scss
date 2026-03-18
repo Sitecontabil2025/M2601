@@ -1,0 +1,236 @@
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.box {
+    &-servicos {
+        --bgcolor: rgba(var(--bs-primary-rgb), .1);
+        background-color: var(--bgcolor);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 3rem;
+        border-radius: var(--bs-border-radius);
+        transition: all 250ms;
+
+        &-icone {
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            width: 70px;
+            height: 70px;
+            --fa-display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--bs-border-radius);
+        }
+
+        &:hover {
+            --bgcolor: var(--bs-primary);
+            color: var(--bs-light);
+        }
+    }
+
+    &-areas {
+
+        &-icone {
+            color: var(--bs-body-color);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+
+            &:after {
+                content: "";
+                width: 100%;
+                height: 100%;
+                border: 1px dashed var(--bs-body-color);
+                border-radius: 50%;
+                position: absolute;
+                top: 0;
+                left: 0;
+                animation: spin 30s linear infinite;
+            }
+        }
+
+        &-lines {
+            border-top: var(--bs-border-width) solid rgba(var(--bs-white-rgb), .2);
+            border-bottom: var(--bs-border-width) solid rgba(var(--bs-black-rgb), .2);
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+    }
+
+    &-processo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        --processo-color: var(--bs-primary-rgb);
+        --processo-spacer: 1rem;
+        --processo-recue: 0;
+        --processo-opacity: .2;
+
+        &-numero {
+            width: 6rem;
+            height: 6rem;
+            border-radius: var(--bs-border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background-color: rgb(var(--processo-color));
+
+            &:before {
+                content: "";
+                position: absolute;
+                top: 3rem;
+                border-top: 2px dashed rgba(var(--processo-color), var(--processo-opacity));
+                width: 100%;
+                left: 0;
+                transition: all .2s;
+
+                @media (min-width: 992px) {
+                    width: var(--processo-line-size);
+                    left: var(--processo-line-left);
+                }
+            }
+        }
+
+        &-quadro {
+            border-radius: var(--bs-border-radius);
+            padding: 3rem;
+            background-color: rgba(var(--processo-color), var(--processo-opacity));
+            margin-top: var(--processo-spacer);
+            transition: all .2s;
+            transform: translateY(var(--processo-recue));
+        }
+
+        &:hover {
+            --processo-opacity: 1;
+            --processo-recue: -0.5rem;
+        }
+    }
+
+    &-duvidas {
+        --duvidas-image: url(../images/duvidas.jpg);
+        background-image: var(--duvidas-image);
+        background-size: cover;
+        background-position: center 0;
+        background-repeat: no-repeat;
+        position: relative;
+
+        &-filtro {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: linear-gradient(to bottom, rgba(var(--bs-body-bg-rgb), .5), rgba(var(--bs-body-bg-rgb), .9));
+        }
+    }
+
+    &-noticias {
+        --bgcolor: rgba(var(--bs-primary-rgb), .1);
+        background-color: var(--bgcolor);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 3rem;
+        border-radius: var(--bs-border-radius);
+        transition: all 250ms;
+
+        &-data {
+            display: inline-block;
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            border-radius: var(--bs-border-radius-pill);
+            padding: .2rem 1rem;
+            font-size: smaller;
+        }
+
+        &:hover {
+            --bgcolor: var(--bs-primary);
+            color: var(--bs-light);
+        }
+    }
+
+    &-blog {
+        --blog-opacity-text: 0;
+        position: relative;
+
+        &-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            background-image: linear-gradient(to bottom, rgba(var(--bs-primary-rgb), .9), rgba(var(--bs-primary-rgb), 1));
+            border-radius: var(--bs-border-radius);
+            opacity: var(--blog-opacity-text);
+            transition: opacity .2s;
+        }
+
+        &-data {
+            display: inline-block;
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            border-radius: var(--bs-border-radius-pill);
+            padding: .2rem 1rem;
+            font-size: smaller;
+        }
+
+        &:hover {
+            --blog-opacity-text: 1;
+        }
+    }
+
+    &-mapa {
+        height: 100%;
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--bs-border-radius);
+            display: block;
+        }
+    }
+}
+
+.clip {
+    --clip-color: var(--bs-primary);
+    --clip-size: 5rem;
+    position: relative;
+
+    &-up {
+        &:before {
+            content: '';
+            position: absolute;
+            top: calc(-1 * var(--clip-size));
+            display: block;
+            width: 100%;
+            height: var(--clip-size);
+            clip-path: polygon(100% 0, 0% 100%, 100% 100%);
+            background-color: var(--clip-color);
+        }
+    }
+
+    &-bottom {
+        &:after {
+            content: '';
+            position: absolute;
+            bottom: calc(-1 * var(--clip-size));
+            display: block;
+            width: 100%;
+            height: var(--clip-size);
+            clip-path: polygon(100% 0, 0 0, 0 100%);
+            background-color: var(--clip-color);
+        }
+    }
+}

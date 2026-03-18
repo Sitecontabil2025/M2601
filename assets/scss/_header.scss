@@ -1,0 +1,42 @@
+.header {
+    &-logo {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    &-nav {
+        a {
+            position: relative;
+            text-transform: uppercase;
+
+            &:before {
+                position: absolute;
+                bottom: 0;
+                content: '';
+                display: block;
+                width: 0;
+                height: 5px;
+                background-color: rgb(var(--bs-link-color-rgb));
+                left: 50%;
+                transform: translateX(-50%);
+                transition: width 250ms;
+                border-radius: var(--bs-border-radius);
+            }
+
+            &:hover,
+            &.show {
+                &:before {
+                    width: calc(100% - var(--bs-nav-link-padding-x) * 2);
+                }
+            }
+        }
+
+        .dropdown-menu {
+            a:before {
+                left: unset;
+                transform: unset;
+                height: 2px;
+            }
+        }
+    }
+}
